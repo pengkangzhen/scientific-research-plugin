@@ -91,11 +91,17 @@ We deeply appreciate the reviewer's rigorous attention to detail. Pointing out [
 We thank the reviewer for this constructive and inspiring suggestion. We fully agree that [specific suggestion] is essential to validate the [robustness / generalizability / etc.] of our [method / system]. Conducting these additional [experiments / analyses] has provided much deeper insights into our method, making the paper significantly more comprehensive.
 ```
 
+**Template D — Excessive or Tangential Literature Suggestions** (the reviewer listed many references, only a subset of which are directly relevant):
+
+```
+We sincerely thank the reviewer for recommending these valuable studies. We have carefully read all suggested references, which significantly broadened our understanding of [broader area]. Among them, [Author1 (Year)] and [Author2 (Year)] are directly relevant to our [specific modeling/method aspect], and we have incorporated and discussed them in Section X. The remaining studies focus primarily on [different problem scope], so we have kept the literature review focused on works directly aligned with our core research question.
+```
+
 **Usage principles**:
 - Always **customize** the placeholders based on the actual comment — never copy templates verbatim
 - Acknowledgments must be **sincere and precise**, calling out the specific insight the reviewer contributed
 - Templates may be combined or naturally adapted as needed
-- Avoid excessive or hollow flattery; maintain academic professionalism
+- Keep the register **professional, concise, and naturally readable** — avoid ornate/archaic vocabulary ("高级词"), verbosity, or hollow flattery
 
 #### 4.2 Modification Record Format
 
@@ -105,7 +111,7 @@ In the `\textbf{Modifications:}` section of the comment, use an enumerated list 
 \textbf{Modifications:}
 
 \begin{enumerate}
-\item \textbf{Location (Line \#) --- Operation Type}
+\item \textbf{Location (Line \#): Operation Type}
 \begin{quote}
 \textbf{Before:} ``\textit{original text}''\\[4pt]
 \textbf{After:} ``\textit{revised text, with \textcolor{red}{new parts in red}}''
@@ -115,7 +121,7 @@ In the `\textbf{Modifications:}` section of the comment, use an enumerated list 
 
 For ADD operations (no Before):
 ```latex
-\item \textbf{Location (Line \#) --- ADD}
+\item \textbf{Location (Line \#): ADD}
 \begin{quote}
 \textbf{After:} ``\textit{\textcolor{red}{full newly added content}}''
 \end{quote}
@@ -145,4 +151,6 @@ Dispatch the **jargon-check** subagent once in `full` mode to audit terminology 
 3. **Markup consistency**: If the project uses a markup package, always use `\changed{}`/`\deleted{}` in the manuscript — never replace original text directly, or editors and co-authors lose the ability to see what changed in response to which comment
 4. **Response letter format**: Always use `enumerate` + `quote` format; do not use `longtable` — it is fragile across letter templates and breaks copy-paste into submission systems
 5. **Line number references**: Always cite manuscript line numbers in proposals so the user can locate changes
-6. **Response tone**: Every response must include a professional acknowledgment, selecting the appropriate template based on comment type
+6. **Response tone**: Every response must include a sincere, specific acknowledgment (selecting Templates A–D as appropriate) while keeping the body concise, professional, and naturally readable
+7. **No em-dashes**: Avoid em-dashes (`---` / `——`) throughout the response letter (use colons `:`, parentheses, or restructured sentences)
+8. **Verbatim `Before` & zero concept drift**: Every `Before` quote must match the original manuscript **verbatim**; never introduce concepts or terms in the response letter that are absent from the main text, and never paste rebuttal-style defensive prose back into the manuscript

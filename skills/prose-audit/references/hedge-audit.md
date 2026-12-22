@@ -1,29 +1,9 @@
----
-name: hedge-audit
-description: >
-  Whole-manuscript defensive-writing (over-hedging) audit — targets the
-  AI-typical habit of defending every claim as it is made, with
-  section-conditional verdicts: escape clauses bolted onto Results
-  ("However, this does not necessarily mean...", "should be interpreted
-  with caution"), null-result self-explanation, contribution-weakening
-  hedges in Abstract/Introduction ("we attempt to"), hedge stacking
-  anywhere, and scattered caveats that duplicate Limitations. Doctrine:
-  Results reports, Discussion interprets, Limitations concedes — each hit
-  is disposed as delete / move-to-Discussion / move-to-Limitations / keep,
-  with relocation integrity and per-section hedge-density gradients.
-  Read-only audit. Use when the user says "defensive writing check",
-  "hedge audit", "over-hedging", "too many howevers", "Results keeps
-  defending itself", "weakened contributions", "防御性写作", "检查
-  however 是不是太多", or asks where a caveat should live.
-license: MIT
----
-
 # hedge-audit：防御性写作审计
 
 ## 定位与边界
 
 - **管**：**全稿范围**（Abstract 到 Conclusion）放错位置或过度堆叠的 hedge——"一边陈述、一边替自己辩护"的防御性写作。AI 写作的典型习惯是一句话照顾所有可能性：你说 A 和 B 显著相关，它补"但这不证明因果"；你说某组更高，它补"未测量因素也可能有影响"；你说不显著，它补"不显著不等于没作用"。各章纪律不同：Results 最严（只报告），Discussion/Limitations 是让步的合法归宿，但同样要审——堆叠、与 Limitations 重复、只让步不表态，都是病。
-- **不管**：语言润色走 paper-polishing，章节结构起草/重写走 top-journal-writing，科学性评审走 paper-review，名词术语审计走 term-audit。放对位置且未过度的谨慎不是病，不判。
+- **不管**：语言润色走 paper-polishing，章节结构起草/重写走 top-journal-writing，科学性评审走 paper-review，名词术语审计走 `prose-audit` 的 `terms` 模式（`references/term-audit.md`）。放对位置且未过度的谨慎不是病，不判。
 - **只读审计**：输出判定表与搬迁地图，不改稿；用户要求落地修改时另行确认。
 
 ## 判定基准（三章分工，全稿视角）
@@ -54,11 +34,18 @@ R1–R3 的**最严三区**：Results（及 CS 风格 Experiment 的结果报告
 |---|---|---|
 | Abstract | 头条结果被弱化（数字前缀 may/could）；hedge 堆叠 | 结尾一句全局 scope；与设计相符的精度动词 |
 | Introduction | 贡献句弱化；gap 陈述过度让步 | 批判他人工作的转折（那是进攻） |
-| Methods | 预防性免责（"以防万一"式） | 设计固有边界、假设声明 |
+| Methods | 预防性免责（"以防万一"式）；过长的参数/阈值防御性辩护段（建议精简或移作脚注） | 设计固有边界、假设声明 |
 | Results | R1–R4 全量，最严 | R5 统计精度 |
 | Discussion | 堆叠；与 Limitations 重复；通篇只让步、没有任何一句不戴 hedge 的核心解读 | 让步后再推进的正常论证；机制解释 |
 | Conclusion | 定位句反复防御；逐段缀 caution | 一句全局定位（"augments, rather than replaces"式） |
-| Limitations | 自我贬低式过度让步（把"边界陈述"写成"结果不可信"）；堆叠 | 集中让步——这是它的家 |
+| Limitations | 自我贬低式过度让步（把"边界陈述"写成"结果不可信"，或给自身改进指标贴"未校准/仅排序"等缺陷标签）；堆叠 | 集中让步——这是它的家 |
+
+## 双向立论校准补充（与过防御成对排查）
+
+全稿审计时顺手拦住两类与过度防御镜像对称的立论偏差，单独列在报告「立论校准」附表（只读提示，不混入 R1–R4 密度分母）：
+
+- **过度声称（Over-claiming）**：仅在单一领域验证的方法声称通用框架（应写 `develop X for` 而非 `apply X to`，不称目标问题为「验证载体」）；把数据预处理/工程脚本列入核心贡献；约 80% 接近专家水平却写 `reach expert-level`；使用 `genuine` 等夸大修饰；对未测超参/维度武断下结论称「不需要」（应改述为「为控制实验维度而固定并列为局限」）。
+- **缺陷式自贬（Self-deprecation）**：在正文、图表或 Limitations 中把自身提出的改进指标标为「未校准 / 仅排序」（uncalibrated / rank-only）等缺陷标签；不同指标间口径差异应中性表述为「尺度不同」（different scales）。
 
 ## 管线（六步）
 
@@ -66,7 +53,7 @@ R1–R3 的**最严三区**：Results（及 CS 风格 Experiment 的结果报告
 
 **② 章节边界。** `grep -n '\\\\\(sub\)\?section'` 定位各章行号区间；每个 hedge 命中先标注它落在哪一章，再按章节规则表定性。
 
-**③ 机械扫描。** 两条命令扫全稿（词表与正则见 `references/patterns.md`）：
+**③ 机械扫描。** 两条命令扫全稿（词表与正则见 `references/hedge-patterns.md`）：
 
 ```bash
 # 主扫：结构化 marker（转折、退路、caution、解释式 may/might）

@@ -1,25 +1,8 @@
----
-name: term-audit
-description: >
-  Batch jargon/terminology audit for a LaTeX manuscript (term audit) — a
-  two-stage funnel over the paper's noun phrases: a deterministic script
-  extracts candidate noun phrases ranked by five signals, batches are
-  dispatched in parallel to jargon-check terms mode, then variants are
-  normalized, grouped, and re-checked together for terminology drift. Use
-  when the user says "audit the terminology", "check the jargon/nouns",
-  "terms must be consistent", "pre-submission terminology check",
-  "terminology consistency", wants jargon-check run over a whole paper
-  (not just one passage), or says "check terminology" / "terminology
-  audit". The unit of jargon pathology is the highly compressed multi-word
-  compound noun (controller-level execution); this skill is the batch
-  funnel built for them.
-license: MIT
----
 # term-audit：名词黑话批量审计
 
 ## 定位与边界
 
-- **管**：复合名词短语层面的黑话——AI 自造的紧凑标签、未定义的项目命名、跨领域借词、机械性术语变体（大小写/连字符/单复数）、可溯源判真伪的疑似幻觉术语。
+- **管**：复合名词短语层面的黑话——AI 自造的紧凑标签、生造英文直译词（如 `depot-compressed graph`、`compact graph representation`、`CG-MIP`）、跨领域错借词（如 OR/AI 中借用 `arm`）、构念失配术语、未定义的项目命名、代码/内部约定标识符泄漏（`snake_case`、`sb_*`、`internal/external`、`dual-engine`、`[D1]-[D2]`）、机械性术语变体（大小写/连字符/单复数）与跨元素（正文/公式/表头/图例/回复信）字面漂移。
 - **不管**：一次性空话短语（"a promising technical pathway"）和整段语域问题——那走 jargon-check 的 `passage`/`full` 模式；论证层面的概念误用——那走 paper-review。本技能的报告与 passage 审计互补，不互相替代。
 - 一切判定只出自 jargon-check（独立审计员）；本技能的脚本是确定性提取与分组，零模型判断。
 
@@ -41,7 +24,7 @@ manuscript.tex (+白名单 +基线语料，均可选)
 ## ① 提取与排序
 
 ```bash
-uv run skills/term-audit/scripts/extract_terms.py manuscript.tex \
+uv run skills/prose-audit/scripts/extract_terms.py manuscript.tex \
   --whitelist terms.txt --baseline "published/*.tex" \
   --json candidates.json --md candidates.md
 ```
@@ -74,7 +57,7 @@ uv run skills/term-audit/scripts/extract_terms.py manuscript.tex \
 ## ③ 变体分组与合并
 
 ```bash
-uv run skills/term-audit/scripts/group_variants.py candidates.json --json variants.json --md variants.md
+uv run skills/prose-audit/scripts/group_variants.py candidates.json --json variants.json --md variants.md
 ```
 
 - **表面变体簇**（大小写/连字符/单复数）是机械性漂移铁证，直接列入终报告"必修"区。
@@ -84,5 +67,5 @@ uv run skills/term-audit/scripts/group_variants.py candidates.json --json varian
 ## 输出与纪律
 
 - 终报告结构：必修（可疑自造/漂移/变体）→ 待裁决（疑似幻觉 + 检索词、待确认项目术语）→ 无问题名单（明确说没问题，防过度审计）。
-- **全程只读**：改稿决策归作者。建议替换遵循 jargon-check 的优先级（复用论文已有术语 > 标准学术术语 > 显式定义新标签）。
+- **全程只读与反沉没成本裁决**：改稿决策归作者。判定术语是否合法**只看领域公认度与构念匹配度，绝不因“全文已用多次、改动麻烦”而建议妥协保留**；一旦作者裁决废弃某词，提示全稿、图表及所有同步导出件（如 `.docx`）彻底清零防回流。建议替换遵循 jargon-check 的优先级（复用论文已有术语 > 标准学术术语 > 显式定义新标签）。
 - 短稿（< 20 条候选）不必切批并行，一个 terms 工单 + 一个合并者即可。

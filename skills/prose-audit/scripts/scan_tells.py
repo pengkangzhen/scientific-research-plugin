@@ -51,7 +51,7 @@ CAT_LABEL = {
     "Z10": "空泛评价",
     "Z11": "格式癖",
     "Z12": "节奏单调",
-    "R": "转交 hedge-audit",
+    "R": "转交 prose-audit:hedge",
 }
 
 CJK = re.compile(r"[\u4e00-\u9fff]")

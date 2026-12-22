@@ -1,14 +1,14 @@
 ---
 name: paper-polishing
 description: >
-  Language polishing — Academic English paper polishing for LaTeX manuscripts.
-  Polishes grammar, word choice, sentence structure, logic flow, and academic tone while
-  preserving all LaTeX markup (verified by a placeholder round-trip protocol); does NOT judge
-  scientific content (use paper-review for that).
-  Use this skill whenever the user asks to polish, refine, improve, or proofread a paper,
-  manuscript, or LaTeX file, or mentions language editing, writing quality, or English
-  improvement for academic writing. Also trigger on phrases like "check my English",
-  "improve the writing", "make it more academic", "fix the language", "polish this section".
+  Language polishing — Academic English and Chinese paper polishing for LaTeX
+  manuscripts. Polishes grammar, word choice, sentence structure, logic flow,
+  punctuation, and academic tone while preserving all LaTeX markup (verified by
+  a placeholder round-trip protocol); does NOT judge scientific content (use
+  paper-review for that). Triggers: "polish", "language editing", "check my
+  English", "make it more academic", "润色", "语言润色", "论文润色", "改英语",
+  "检查语言质量", "帮我改这段". Use whenever the user asks to polish, refine,
+  improve, or proofread a paper, manuscript, or LaTeX passage.
 license: MIT
 ---
 
@@ -53,7 +53,9 @@ Replace vague or imprecise language with precise academic alternatives. The goal
 | can solve | is capable of solving |
 | some experiments | experiments on X benchmark instances |
 
-Do NOT inflate claims. If the original says "improves accuracy," do not upgrade it to "significantly improves accuracy" unless the data supports it.
+Do NOT inflate claims, and do NOT apply self-deprecating labels to the paper's own contributions:
+- **No overclaiming**: If the original says "improves accuracy," do not upgrade it to "significantly improves accuracy" unless the data supports it. For single-domain validation, write `develop X for` rather than `apply X to` (never frame the target problem as a "validation vehicle"). Do not write `reach expert-level` when results only approach it (~80%), and drop overstated modifiers such as `genuine`.
+- **No self-deprecation**: Do not attach defect-framed labels (e.g., "uncalibrated" / "rank-only" / 「未校准 / 仅排序」) to the paper's own improved metrics; describe cross-metric differences neutrally as "different scales" / 「尺度不同」.
 
 ### 3. Academic Tone
 Transform casual or overly verbose phrasing into concise, formal academic English. The reader is a peer reviewer in OR/ML — write for them.
@@ -72,6 +74,11 @@ Transform casual or overly verbose phrasing into concise, formal academic Englis
 | So, | Thus, / Therefore, |
 
 Eliminate hedging filler: "basically," "actually," "essentially," "really," "quite," "rather." These weaken the writing without adding information.
+
+Also enforce these register guardrails across English and Chinese manuscripts:
+- **Strip engineering-log & code details**: Remove software-engineering implementation details (class inheritance, framework interfaces, lifecycle managers, abandoned prototype history), internal convention names (`internal/external`, `dual-engine`, `[D1]-[D2]`), and code-style identifiers (`snake_case`, `sb_*`) from prose, headings, tables, and figure axes; elevate them to reader-facing academic wording.
+- **Avoid AI-ish repetition & abrupt framing**: Vary discourse openers (never open consecutive sentences with `Notably, ... Notably, ...`) and remove disconnected, generic framing sentences.
+- **Chinese academic register**: Keep prose plain, concrete, and domain-grounded. Replace broad economics labels (「宏观/微观」) with paired time-granularity and operational-stage phrasing (e.g., 「按天决策的……与按小时调度的……」), drop unnecessary temporal prefixes (「日内/当日/单日」), and prefer standard academic equivalents (「集成优化」 over 「一体化优化」, 「实证分析」 over 「工程落地」). Follow `prose-audit`'s `references/positive-style.md` when rewriting Chinese passages, and route suspected Chinese AI-tone or cross-domain metaphors to `prose-audit` (`ai-tone` mode).
 
 ### 4. Cohesion & Flow
 Ensure logical connections between sentences. Each sentence should flow naturally from the previous one. Use appropriate transition words, but do not force them — not every sentence needs a connector.
@@ -92,9 +99,14 @@ Remove unnecessary words without losing meaning. Shorter is stronger — review 
 
 But do NOT sacrifice clarity for brevity. If a longer sentence is clearer, keep it.
 
-## Punctuation Rules (user-specific)
+## Punctuation, Formatting & Abbreviation Rules (user-specific)
 
-- **Avoid em-dashes** (`---` / `—`) in paper text, response letters, and all academic writing. Replace with a colon `:` to introduce a list or elaboration, parentheses `(...)` for parentheticals, or restructure the sentence. Verified by the em-dash check in the post-edit verification.
+- **Avoid em-dashes** (`---` / `——`) in English and Chinese paper text, response letters, and all academic writing. Replace with a colon `:`, parentheses `(...)`, or a restructured sentence.
+- **Abstract punctuation**: In the Abstract, avoid **both** em-dashes and colons (`:`).
+- **Avoid slashes (`/`) joining parallel concepts**: In Chinese write 「收发货人」 (no slash) and separate paired parameters in table headers with commas; in English replace slash-joined category/header labels with clean noun phrases (e.g., `Non-Optimal Termination`, `Ill-Posed Model` instead of `Solver Timeout / Numeric`, `Infeasible / Unbounded`).
+- **Chinese quotation marks**: Follow GB/T 15834 (`“…”`).
+- **English LaTeX restraint**: Do NOT use `\paragraph{}` as inline mini-headings (reads like mechanical bulleting — replace with smooth transitional sentences). Do NOT use `\emph{}` for rhetorical emphasis (use plain roman text). Never hardcode section or equation numbers — always use `\ref` / `\eqref`.
+- **Abbreviations & bilingual titles**: Never insert the long English full paper title into a Chinese abstract or body (keep it only in `\ETitle` / `\EAbstract`). Retain the English original in parentheses on first introduction of key Chinese technical terms. Define each acronym **once on first appearance** (separately in Abstract and body), and use the acronym alone thereafter. Ban cryptic or ad-hoc truncated abbreviations (e.g., `R/C/NZ`, `LL/WSC`, `Blind abs.`).
 
 ## LaTeX Handling Rules
 
@@ -119,7 +131,7 @@ Intending not to break markup is not protection; a verified round-trip is. Apply
 
 After applying edits to a `.tex` file, run the post-edit verification on the changed regions and report the results:
 
-1. **Em-dash check**: `grep -n '\-\-\-' <file>` — no em-dash may remain (house rule).
+1. **Em-dash & formatting check**: `grep -nE '\-\-\-|——|\\paragraph\{|\\emph\{' <file>` on changed lines — no em-dash may remain, and no new `\paragraph{}` / `\emph{}` emphasis may be introduced in English prose (house rules).
 2. **Round-trip check**: the markup islands present after editing equal the set extracted before rewriting — nothing lost, mutated, or newly introduced.
 3. **Delimiter check**: `$` / `\[` / `\]` counts are even on the changed lines, and every `\begin{X}` has its matching `\end{X}`.
 
@@ -181,10 +193,14 @@ Minor:
 1. Determine input type (pasted text, file+lines, file+section, or entire file)
 2. If entire file: warn user and suggest section-by-section instead
 3. Extract markup islands into numbered placeholders (see "Markup Extraction & Return Verification")
-4. Analyze the text against all five polishing dimensions
-5. For pasted text: output Changes + round-trip check + Polished version directly
-6. For file edits: present Changes Summary first, then apply edits one by one via Edit tool, then run the post-edit verification and report its results
-7. Paragraph scale or larger: dispatch the jargon-check follow-up audit automatically (see "Follow-up" below)
+4. Analyze the text against all five polishing dimensions and house formatting rules
+5. **Editing fidelity & full-paragraph preview**:
+   - Strictly respect user-specified selection boundaries — edit only the specified lines/passage and list out-of-scope improvements as separate suggestions.
+   - Never silently alter user-established facts, counts, or numbers, and never re-insert text the user previously deleted.
+   - When proposing paragraph-level edits, show the **complete revised paragraph** so the user can check cross-sentence cohesion before approving.
+6. For pasted text: output Changes + round-trip check + Polished version directly
+7. For file edits: present Changes Summary first, then apply edits one by one via Edit tool, then run the post-edit verification and report its results
+8. Paragraph scale or larger: dispatch the jargon-check follow-up audit automatically (see "Follow-up" below)
 
 ## Follow-up: Terminology Audit
 
@@ -195,4 +211,4 @@ Polishing is a high-risk moment for introducing fresh shorthand: rewording a sen
 - **User asks to polish only grammar**: Still apply dimension 1, but skip 2-5. Ask the user if they want full polish instead.
 - **User asks for "light polish"**: Prioritize dimensions 1-2, apply 3-5 only when the improvement is very clear.
 - **User pastes non-LaTeX text**: Apply the same polishing principles but skip all LaTeX-specific rules.
-- **Non-English text**: Inform the user this skill is designed for English academic writing. Offer to help if it's a translation or bilingual abstract.
+- **Chinese or bilingual manuscripts**: Apply the same markup round-trip, punctuation/slash/em-dash, abbreviation, anti-engineering-log, and editing-fidelity rules in Chinese, pairing with `prose-audit`'s `references/positive-style.md` for natural Chinese academic prose (and recommending `prose-audit` in `ai-tone` mode when systemic Chinese AI tone is present).

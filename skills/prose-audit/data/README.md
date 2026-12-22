@@ -1,3 +1,7 @@
+# prose-audit Data Files
+
+## Part A — Chinese AI-Tone Rules (`rules_zh.jsonl`)
+
 # data/ — ai-tone-audit 规则库与基线说明
 
 | 文件 | 入库状态 | 生成/维护方式 | 用途 |
@@ -36,10 +40,28 @@
 中文核心期刊（知网/万方系）全文不在公开 API 中分发；OpenAlex 仅少量中文 OA 期刊（如《软件学报》《自动化学报》部分年份）带中文摘要，且摘要密度不等同于正文章节密度。因此推荐课题组用本地 **2022 年及以前** 的中文论文全文或往届学位论文生成基线：
 
 ```bash
-uv run skills/ai-tone-audit/scripts/build_baseline.py \
+uv run skills/prose-audit/scripts/build_baseline.py \
   --corpus "published_le2022/*.tex" "theses_le2022/*.docx" \
   --desc "课题组 ≤2022 中文论文全文" \
-  --out skills/ai-tone-audit/data/baseline_stats_zh.json
+  --out skills/prose-audit/data/baseline_stats_zh.json
 ```
 
 `baseline_stats_zh.json` **只保存汇总统计量**（篇数、字数、加权分分位数、句长变异系数分位数、各类别每千字命中率），不保存任何原文片段，可安全入库或随课题组共享。
+
+---
+
+## Part B — Term-Audit Word Lists (`excess_words.csv`, `common_words_10k.txt`)
+
+# data/ — term-audit 种子数据（外部事实源，勿手改）
+
+两个词表均为外部公开数据，本目录只做分发缓存；更新时替换文件并在下表登记来源与版本。
+
+| 文件 | 来源 | 许可证 | 用途 |
+|---|---|---|---|
+| `excess_words.csv` | [berenslab/llm-excess-vocab](https://github.com/berenslab/llm-excess-vocab) `results/excess_words.csv`（Kobak et al., *Science Advances* 2025 的 900 个超额词，含 content/style 标注与词性） | MIT | 单词级 AI 味黑名单（style 子集为默认侧道） |
+| `common_words_10k.txt` | [first20hours/google-10000-english](https://github.com/first20hours/google-10000-english) `google-10000-english-no-swears.txt` | MIT | 通用高频英文词表，计算候选术语的「日常词拼接比」 |
+
+列格式：
+
+- `excess_words.csv`：`序号,word,type(content|style),part_of_speech,comment`——脚本读取 word/type 两列。
+- `common_words_10k.txt`：一行一词，按频率降序。
