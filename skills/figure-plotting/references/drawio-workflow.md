@@ -22,7 +22,7 @@ uv run --project <drawio-programmatic 路径> drawio-toolkit upsert-buffered-reg
 - 语义与坑：节点按 `parent` 属性过滤、按 **value 精确匹配**取中心；`remove_id_prefix` 幂等删除重建（`hull_` 前缀的标签 cell 也会被删，需重加）；锚点 cell 决定 z-order——插在锚点后 = 底色带之上、节点之下。
 - 生成的凸包 cell 自带 value 会**居中渲染**压住内容：生成后把 value 置空，标签另加 text cell 放角落或 hull 外上方。
 - `regions.json` 是凸包唯一事实源，与 `.drawio` 同目录入库；**节点坐标改动后必须重跑工具包**。
-- 工具包位于 mako 仓库 `tools/drawio-programmatic/`；论文需跨机器自包含时整目录拷入论文仓库（同 figstyle 的自包含逻辑）。
+- 工具包（`drawio-programmatic`）非本仓库内置；论文需跨机器自包含时，将其目录拷入论文仓库并同步记录调用命令。
 
 ## 3. 导出与字体核对
 
@@ -45,8 +45,8 @@ uv run --project <drawio-programmatic 路径> drawio-toolkit upsert-buffered-reg
 
 ## 6. 预览与设计经验
 
-- 给用户实时预览：`@drawio/mcp`（ZCode 已注册）的 `open_drawio_xml` 可把当前 XML 在浏览器 draw.io 编辑器打开；`search_shapes` 可查 stencil，但工业风 stencil 慎用于学术图——两篇论文（mako、fsm-stackelberg）的图均为纯几何词汇。
-- 实例带真实地理坐标（港口/城市经纬度）时，**按相对方位布局 + 底色带（海域等）**远比抽象分层框图有说服力（已验证：mako `ecr_schematic`、fsm `fig_ecr_schematic`）。
+- 给用户实时预览：若环境已配置 `@drawio/mcp`，其 `open_drawio_xml` 可把当前 XML 在浏览器 draw.io 编辑器打开；`search_shapes` 可查 stencil，但工业风 stencil 慎用于学术图——实测学术拓扑/流程图采用纯几何词汇最清晰。
+- 实例带真实地理坐标（港口/城市经纬度）时，**按相对方位布局 + 底色带（海域等）**远比抽象分层框图有说服力。
 - **图内不放成段文字**：注释性长句（"stage-1 sea moves / vessel call…"、"Representative arcs —…"这类）一律不进图，也不进图题——`\caption{}` 只留名词短语图题（SKILL.md 硬性规范 5），解释性内容写进正文引用该图的段落；图内只留图形、数学符号、短标注和图例。画完自检：数一数图里超过一行的文字块，有就搬进正文。
 - 手绘感来自层级：主角节点加大加深（更粗描边、更深填充），主流程弧加粗，注记一律细线斜体；全员同权重 = 自动生成感。
 - **程序化改 XML 的防截断**：`ET.tree.write()` 先清空文件再序列化，任何属性值忘了 `str()`（如 float 的 `-0.5`）都会留下截断损坏且无备份。改 .drawio 一律先写临时文件再 `os.replace()` 原子替换；损坏后若节点几何未变，删掉生成性 cell（凸包）按补丁历史重建、toolkit 重跑即可恢复。

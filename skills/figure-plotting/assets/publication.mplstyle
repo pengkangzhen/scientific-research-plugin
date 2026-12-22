@@ -15,6 +15,8 @@ legend.fontsize: 7.0
 mathtext.fontset: stix
 
 # 导出（TrueType 42 嵌入，避免 Type 3——期刊硬要求）
+# unicode_minus 保持 False 作为跨平台安全默认（部分精简/中文字体缺 U+2212 负号字形）；
+# 确认本机已装 Times New Roman / Liberation Serif 时，可在图脚本内改为 True 以获得标准排版负号 −。
 axes.unicode_minus: False
 pdf.fonttype: 42
 ps.fonttype: 42
