@@ -2,7 +2,9 @@
 
 ## 定位与边界
 
-- **管**：复合名词短语层面的黑话——AI 自造的紧凑标签、生造英文直译词（如 `depot-compressed graph`、`compact graph representation`、`CG-MIP`）、跨领域错借词（如 OR/AI 中借用 `arm`）、构念失配术语、未定义的项目命名、代码/内部约定标识符泄漏（`snake_case`、`sb_*`、`internal/external`、`dual-engine`、`[D1]-[D2]`）、机械性术语变体（大小写/连字符/单复数）与跨元素（正文/公式/表头/图例/回复信）字面漂移。
+- **管**：复合名词短语层面的黑话——AI 自造的紧凑标签、生造英文直译词（如 `depot-compressed graph`、`compact graph representation`、`CG-MIP`）、跨领域错借词（如 OR/AI 中借用 `arm`）、构念失配术语、未定义的项目命名、代码/内部约定标识符泄漏（`snake_case`、`sb_*`、`internal/external`、`dual-engine`、`[D1]-[D2]`）、机械性术语变体（大小写/连字符/单复数）与跨元素（正文/公式/表头/图例/回复信）字面漂移。另顺查两项高频实测洁净问题：
+  - **正文排版规范**：模型/算法/变体名在正文中排正体（勿滥用 `\texttt{}`；仅真实代码/脚本/配置键名用等宽字体）。
+  - **源码层遗留命名（Low）**：同步扫描 `.tex` 的 `\label{...}` 与图文件名中是否残留已废弃的内部代号（如 `macro/micro/intraday`），列为低优先级源码洁净项；用户确认清理时须联动更新 `\ref`/`\eqref`/`\includegraphics` 与图文件。
 - **不管**：一次性空话短语（"a promising technical pathway"）和整段语域问题——那走 jargon-check 的 `passage`/`full` 模式；论证层面的概念误用——那走 paper-review。本技能的报告与 passage 审计互补，不互相替代。
 - 一切判定只出自 jargon-check（独立审计员）；本技能的脚本是确定性提取与分组，零模型判断。
 
